@@ -22,10 +22,3 @@
 ## Проверка прохождения
 
 [Тест в Play Mode](Assets/Scripts/Replay.cs) передаёт команды движения, прыжка и рывка контроллеру лиса. В контрольном прогоне собраны все 9 кристаллов, итоговый счёт — 1700 очков.
-
-<details>
-<summary>Графика, музыка и шрифты</summary>
-
-Графика — [Sunny Land](https://opengameart.org/content/sunny-land-2d-pixel-art-pack) от Luis Zuno и [Pixel Hearts](https://opengameart.org/content/pixel-hearts) от TokyoGeisha. [Музыка](https://opengameart.org/content/5-chiptunes-action) и [звуки](https://opengameart.org/content/512-sound-effects-8-bit-style) — Juhani Junkala. Эти материалы распространяются по CC0. Шрифты — [Press Start 2P и Tiny5](Assets/Fonts/OFL.txt).
-
-</details>
