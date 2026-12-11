@@ -61,12 +61,12 @@ public static partial class Forge
         Label(box,"НАСТРОЙКИ",0,140,38,Gold,true);
         Label(box,"Громкость",-76,56,36);
         ui.value=Label(box,"65%",147,56,36,Mint);
-        var slider=Rect("Volume",box,0,-10,370,56);
+        var slider=Rect("Volume",box,0,-10,370,16);
         var bg=Fill(slider,0,0,370,22,Ink);bg.raycastTarget=true;
         var fill=Fill(slider,0,0,370,14,Mint);
         fill.rectTransform.anchorMin=new Vector2(0,.5f);fill.rectTransform.anchorMax=new Vector2(1,.5f);
-        fill.rectTransform.sizeDelta=new Vector2(0,14);
-        var knob=Fill(slider,0,0,22,42,Gold);knob.raycastTarget=true;
+        fill.rectTransform.sizeDelta=Vector2.zero;
+        var knob=Fill(slider,0,0,22,28,Gold);knob.raycastTarget=true;
         var v=ui.volume=slider.gameObject.AddComponent<Slider>();
         v.fillRect=fill.rectTransform;v.handleRect=knob.rectTransform;v.targetGraphic=knob;
         ui.back=Action(box,"Назад",-123,true);
@@ -78,8 +78,8 @@ public static partial class Forge
         ui.full=sprites["Heart0"];ui.empty=sprites["Heart2"];ui.hearts=new Image[3];
         for(int i=0;i<3;i++)ui.hearts[i]=Fill(health,(i-1)*57,7,44,39,"FFFFFF","Heart0");
         Fill(health,0,-24,160,7,Ink);
-        ui.charge=Fill(health,0,-24,160,7,Mint);ui.charge.sprite=AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
-        ui.charge.type=Image.Type.Filled;ui.charge.fillMethod=Image.FillMethod.Horizontal;
+        ui.charge=Fill(health,0,-24,160,7,Mint);ui.charge.rectTransform.pivot=new Vector2(0,.5f);
+        ui.charge.rectTransform.anchoredPosition=new Vector2(-80,-24);
         var score=Plate(h,"Score",495,295,228,70);
         Fill(score,-74,0,42,42,"FFFFFF","cherry-1");
         ui.points=Label(score,"00000",26,0,26,Pale,true,146);
@@ -111,3 +111,5 @@ public static partial class Forge
         else {ui.shade.SetActive(false);ui.modal.SetActive(false);}
     }
 }
+
+

@@ -56,7 +56,8 @@ public sealed class Game : MonoBehaviour
     public void Collect(bool key){
         Score(key?100:10,key?2:1);
         if(!key)return;
-        if(++gems==required){
+        if(++gems==1 && stage==1)Hint("Кристалл открывает путь домой.   Собери все четыре!",3);
+        if(gems==required){
             gate.door.sprite=gate.opened;
             Hint("Все кристаллы собраны!  К дому  >",3);
         }

@@ -7,11 +7,11 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/Title.unity
-    guid: 00000000000000000000000000000000
+    guid: c3c2cfa8385bb9248b98380b0f45909c
   - enabled: 1
     path: Assets/Scenes/Coast.unity
     guid: 247e3a7bd8ebc8e4aa4aba4d7ed507a9
   - enabled: 1
     path: Assets/Scenes/Twilight.unity
-    guid: 00000000000000000000000000000000
+    guid: b59bc24c144912e4b8210c2c55ac6afe
   m_configObjects: {}

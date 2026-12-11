@@ -135,7 +135,7 @@ public static partial class Forge
         Audio(level);
         var cam=Make("Main Camera",null,12,3);
         cam.transform.position+=Vector3.back*10;cam.tag="MainCamera";cam.AddComponent<AudioListener>();
-        var lens=cam.AddComponent<Camera>();lens.orthographic=true;lens.orthographicSize=6.75f;
+        var lens=cam.AddComponent<Camera>();lens.allowMSAA=false;lens.orthographic=true;lens.orthographicSize=6.75f;
         lens.clearFlags=CameraClearFlags.SolidColor;lens.backgroundColor=C("15102A");
         game.view=cam.AddComponent<Follow>();game.view.lens=lens;
         var light=Make("Sun").AddComponent<Light>();light.type=LightType.Directional;light.transform.rotation=Quaternion.Euler(50,-30,0);
@@ -143,9 +143,11 @@ public static partial class Forge
         Landscape(level);
         UI(level);
         if(!EditorSceneManager.SaveScene(scene,paths[level]))throw new IOException(paths[level]);
-        EditorBuildSettings.scenes=paths.Select(p=>new EditorBuildSettingsScene(p,true)).ToArray();
+        EditorBuildSettings.scenes=paths.Where(File.Exists).Select(p=>new EditorBuildSettingsScene(p,true)).ToArray();
         AssetDatabase.SaveAssets();return scene.path+" | "+game.required+" crystals";
     }
     [MenuItem("Embertrail/Recreate scenes")]
     public static void All(){Prepare();Scene(1);Scene(2);Scene(0);}
 }
+
+

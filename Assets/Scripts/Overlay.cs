@@ -31,6 +31,10 @@ public sealed class Overlay : MonoBehaviour
             menu.onClick.AddListener(()=>Game.I.Travel(0));
         }
     }
+    void Start(){
+        // The event system is available after all Awake callbacks.
+        if(title)Show(S.Title);
+    }
     void Quit(){
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying=false;
@@ -71,10 +75,11 @@ public sealed class Overlay : MonoBehaviour
         for(int i=0;i<3;i++)hearts[i].sprite=i<g.fox.health.Hearts?full:empty;
         points.text=g.score.ToString("00000");
         keys.text=g.gems+" / "+g.required;
-        charge.fillAmount=g.fox.Charge;
+        charge.rectTransform.localScale=new Vector3(g.fox.Charge,1,1);
         charge.color=g.fox.Charge>=1?new Color(.35f,1,.83f):new Color(.52f,.55f,.72f);
         pulse=Mathf.Max(0,pulse-Time.deltaTime);
         points.transform.localScale=Vector3.one*(1+pulse*.7f);
         notice.SetActive(hint);
     }
 }
+

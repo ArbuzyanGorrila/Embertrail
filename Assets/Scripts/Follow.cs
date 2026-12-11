@@ -17,7 +17,7 @@ public sealed class Follow : MonoBehaviour
         lens.rect=wide>1?new Rect(.5f-.5f/wide,0,1/wide,1):new Rect(0,.5f-.5f*wide,1,wide);
         if(!target)return;
         Vector3 p=target.transform.position;
-        var goal=new Vector2(Mathf.Clamp(p.x+target.body.velocity.x*.16f,12,end-12),Mathf.Clamp(p.y+2.45f,2.75f,5.6f));
+        var goal=new Vector2(Mathf.Clamp(p.x+target.body.velocity.x*.16f,12,end-12),Mathf.Clamp(p.y+2.15f,2.75f,5.6f));
         center=Vector2.SmoothDamp(center,goal,ref motion,.18f);
         shake=Mathf.Max(0,shake-Time.deltaTime);
         Vector2 pos=center+new Vector2(Mathf.Sin(Time.time*94),Mathf.Cos(Time.time*72))*shake;

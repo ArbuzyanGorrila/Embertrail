@@ -43,8 +43,20 @@ public static partial class Forge
     static void Arch(float x,float y){
         Fruit(x-1.4f,y+2.1f);Fruit(x,y+2.7f);Fruit(x+1.4f,y+2.1f);
     }
+    // Platforms can be reached from below or by carrying a jump over the preceding trap.
+    static void HighPath(float x,float y,int width,bool key=false){
+        var g=Make("High trail "+x,terrain,x,y);Tag(g,"Ground");
+        var floor=Box(g,width,.18f,-.09f,false);
+        floor.offset+=Vector2.right*width*.5f;
+        floor.usedByEffector=true;
+        var oneWay=g.AddComponent<PlatformEffector2D>();
+        oneWay.useOneWay=true;oneWay.surfaceArc=145;
+        for(int i=0;i<width;i+=2)Art("platform-long",g.transform,i+1,-.5f,1,1,groundTint);
+        if(key){Crystal(x+width*.5f,y);Fruit(x+1,y+1,2);Fruit(x+width-2,y+1,2);}
+        else Fruit(x+.65f,y+1,width,1);
+    }
     static void Coast(){
-        game.controlHint="A / D   движение      SPACE   прыжок      SHIFT   рывок сквозь врага";
+        game.controlHint="A / D   движение     SPACE   прыжок     SHIFT   рывок     ESC   пауза";
         Land(0,16,0);Land(18,30,1);Land(32,40,2);
         Land(42,58,0);Land(60,66,1,true);Land(68,76,3);
         Land(78,92,1);Land(94,109,0);
@@ -52,15 +64,15 @@ public static partial class Forge
         Prop("shrooms",11,0);Prop("rock",14.8f,0);
         Fruit(5,1,3);Crystal(12,0);Arch(17,0);
         Prop("bush",19,1);Prop("tree",27,1,.88f,true);
-        PatrolAt(20,27.7f,1);Fruit(22,3.5f,3);Crystal(35,2);
+        PatrolAt(23,27.7f,1);HighPath(23,3.65f,4);Crystal(35,2);
         Prop("sign",39,2);Prop("rock",33,2);
         Prop("bush",44,0);Prop("tree",54,0);
-        Spikes(47,0,2);Arch(48,0);PatrolAt(52,56.9f,0);
+        Spikes(47,0,2);Arch(48,0);PatrolAt(54,56.9f,0);HighPath(52,2.65f,4);
         Fruit(58.9f,2.8f);Crystal(63,1);
         Prop("shrooms",70,3);Prop("bush",74,3);
         Fruit(70,4,4);
         Prop("tree",81,1);Prop("rock",90,1);
-        PatrolAt(79.2f,85,1);Spikes(87,1,2);Arch(88,1);
+        PatrolAt(82.5f,85,1);HighPath(81,3.65f,4);Spikes(87,1,2);Arch(88,1);
         Crystal(97,0);Fruit(99,1,3);Prop("sign",102,0);Prop("bush",107.8f,0);
         Exit(105,0,109);
     }
@@ -72,19 +84,19 @@ public static partial class Forge
         Land(111,117,2,true);Land(120,127,4);Land(130,144,2);
         Prop("tree",1,0);Prop("shrooms",5,0);Prop("sign",9.5f,0);
         Fruit(5,1,3);Prop("rock",20,2);Crystal(18,2);
-        PatrolAt(23,29,6.7f,true);Fruit(26,5,4);
+        PatrolAt(27,31,6.7f,true);Fruit(26,5,4);
         Prop("tree",37,2,.8f);Prop("bush",46,2);
-        PatrolAt(35,39.8f,2);Spikes(41,2,3);Arch(42.5f,2);
+        PatrolAt(36,39.8f,2);HighPath(35,4.65f,4);Spikes(41,2,3);Arch(42.5f,2);
         Crystal(53,0);Prop("shrooms",51,0);
         PatrolAt(58,64,3,true);Fruit(60,3,4);
         Prop("tree",77,3,.84f,true);Prop("rock",69,3);
         Spikes(72,3,2);Arch(73,3);Crystal(77,3);
-        PatrolAt(81,89,3.6f,true);Fruit(84,2,4);
+        PatrolAt(84,88,3.6f,true);Fruit(84,2,4);
         Prop("bush",93,0);Prop("tree",102,0);Prop("shrooms",106,0);
-        Spikes(96,0,2);Arch(97,0);PatrolAt(100,106,0);Crystal(105,0);
-        Fruit(112,3,4);PatrolAt(117,124,6.95f,true);
+        Spikes(96,0,2);Arch(97,0);PatrolAt(102,106,0);HighPath(99,2.55f,8,true);
+        Fruit(112,3,4);PatrolAt(122,127,6.65f,true);
         Crystal(123,4);Prop("sign",126,4);
-        PatrolAt(131,136,2);Prop("tree",132,2,.85f);
+        PatrolAt(134,137,2);Prop("tree",132,2,.85f);
         Fruit(135,3,3);Prop("bush",143,2);Exit(140,2,144);
     }
     static void Exit(int x,int y,int end){
@@ -120,3 +132,4 @@ public static partial class Forge
         if(stage==0)Cover();else if(stage==1)Coast();else Dusk();
     }
 }
+

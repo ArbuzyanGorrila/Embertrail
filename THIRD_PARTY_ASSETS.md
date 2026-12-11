@@ -9,7 +9,7 @@
 | 5 Chiptunes (Action) | [Juhani Junkala / SubspaceAudio](https://opengameart.org/content/5-chiptunes-action) | CC0 1.0 | Title Screen, Level 1, Level 2 и Ending переведены из WAV в Ogg Vorbis (Menu, Day, Dusk и Victory) |
 | 512 Sound Effects (8-bit style) | [Juhani Junkala / SubspaceAudio](https://opengameart.org/content/512-sound-effects-8-bit-style) | CC0 1.0 | Девять WAV с префиксом sfx_ в Assets/Sounds, исходные имена сохранены |
 | Press Start 2P | [The Press Start 2P Project Authors / Cody Boisclair](https://github.com/google/fonts/tree/main/ofl/pressstart2p) | SIL OFL 1.1 | Заголовки и счёт. Текст лицензии в Licenses/PressStart2P-OFL.txt |
-| Tiny5 | [The Tiny5 Project Authors](https://github.com/google/fonts/tree/main/ofl/tiny5) | SIL OFL 1.1 | Интерфейс. Текст лицензии в Licenses/Tiny5-OFL.txt |
+| Tiny5 | [The Tiny5 Project Authors](https://github.com/google/fonts/tree/b2723573ff4dd21b37158d1d549269e21a559df9/ofl/tiny5) | SIL OFL 1.1 | Интерфейс, статическая версия Tiny5-Regular.ttf. Текст лицензии в Licenses/Tiny5-OFL.txt |
 
 Для графики Sunny Land см. Licenses/SunnyLand.txt. Условия для музыки и звуков даны также в Licenses/Music.txt и Licenses/SoundEffects.txt.
 
